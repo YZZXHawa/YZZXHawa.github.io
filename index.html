@@ -169,21 +169,6 @@ section{padding:52px 0;border-top:2px solid var(--line);scroll-margin-top:72px}
 .doc ul,.doc ol,.doc li{overflow-wrap:anywhere}
 .doc p{overflow-wrap:anywhere}
 
-/* ---------- 教程：默认折叠 ---------- */
-.tutwrap{margin:0 0 30px;background:#050506;box-shadow:0 0 0 2px #2a2a33}
-.tutwrap>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
-  padding:16px 18px;margin:2px;font-weight:700;letter-spacing:1px;color:var(--yellow);font-size:15px;box-shadow:0 0 0 2px var(--yellow)}
-.tutwrap>summary::-webkit-details-marker{display:none}
-.tutwrap>summary::before{content:"\25B8 ";color:var(--yellow)}
-.tutwrap>summary:hover{background:var(--yellow);color:#000}
-.tutwrap>summary:hover::before{color:#000}
-.tutwrap[open]>summary::before{content:"\25BE ";color:var(--dim)}
-.tutwrap[open]>summary{margin-bottom:0;box-shadow:0 0 0 2px #2a2a33;border-bottom:2px dashed #2a2a33}
-.tutwrap>summary .hint{color:var(--dim);font-weight:400;font-size:12.5px;letter-spacing:0}
-.tutwrap>summary:hover .hint{color:#000}
-.tutwrap>article.doc{max-width:900px;padding:24px 18px 30px}
-.tutwrap .toc{margin-top:0}
-
 /* ---------- 教程目录 ---------- */
 .toc{box-shadow:0 0 0 2px #3a3a46;padding:0 16px 4px;margin:0 0 26px;font-size:13px}
 .toc>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--yellow);letter-spacing:1px;list-style:none}
@@ -237,7 +222,7 @@ footer a:hover{color:#fff}
 <body id="top">
 
 <!-- ===== 最顶端：教程文档入口 ===== -->
-<a class="docbar" href="#tutorial"><span class="di">📖</span> 使用教程文档 · 从装软件到导出游戏（手机版 / 电脑版全流程） <span class="dar">点开看</span></a>
+<a class="docbar" href="#tutorial"><span class="di">📖</span> 使用教程文档 · 从装软件到导出游戏（手机版 / 电脑版全流程） <span class="dar">直接看</span></a>
 
 <header>
   <div class="wrap hd">
@@ -264,7 +249,7 @@ footer a:hover{color:#fff}
     <p class="lead">在手机或电脑上直接把游戏做出来：<b>画房间、摆碰撞、写对话、配战斗、搭谜题</b>，做完一键导出成 <b>APK</b> 或 <b>电脑软件</b>。软件本身不带任何素材，用的都是你自己的图；编辑器界面按原版 UNDERTALE 的黑白像素来做。</p>
     <div class="os">
       <span class="oschip k"><i>📱</i> 手机版 · Android 7.0+ · 装 APK 即用</span>
-      <span class="oschip k"><i>💻</i> 电脑版 · Windows 10 / 11 · 解压即用</span>
+      <span class="oschip k"><i>💻</i> 电脑版 · Windows 10 / 11 · 安装即用</span>
     </div>
   </div>
 </section>
@@ -289,26 +274,27 @@ footer a:hover{color:#fff}
           </ul>
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" alt="手机版编辑器：左侧撤销 / 回退 / 保存竖条，顶部灰色商店页签"></a><figcaption>手机版横屏：左侧 ↶ ↷ 💾 竖条，顶栏「商店」暂时灰着（编辑界面还没做）</figcaption></figure>
         </div>
-        <div class="act"><a href="files/SoulForge-v0.1.0beta.apk" download="SoulForge-v0.1.0beta.apk" class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.4 MB</a></div>
+        <div class="act"><button class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.4 MB</button></div>
         <div class="sha">SHA-256 a688a8e9259fed254248d45d5a616b8f380945b6c76b7be8133508328e64d275</div>
       </div>
 
       <!-- 电脑版 -->
       <div class="vcard pc">
-        <div class="head"><span class="vtag">电脑版 · Windows</span><span class="osname">Windows 10 / 11 · 宽屏两栏</span></div>
+        <div class="head"><span class="vtag">电脑版 · Windows</span><span class="osname">Windows 10 / 11 64 位 · 安装即用</span></div>
         <div class="body">
-          <h3>💻 SoulForge 电脑版（Windows）</h3>
-          <div class="file">SoulForge-PC-v0.1.0beta.zip · 5.3 MB</div>
+          <h3>💻 SoulForge 电脑版（Windows 安装包）</h3>
+          <div class="file">SoulForge-Setup-v0.1.0beta.exe · 75.3 MB</div>
           <ul>
-            <li>右键全部解压，再双击 <b>启动 SOULFORGE 电脑版.bat</b>，不用装运行库、不用联网</li>
-            <li>用电脑里的 <b>Chrome 或 Edge</b> 打开（Firefox 读不了本地工程，会报错）</li>
+            <li>双击安装包，选个目录一路「下一步」，桌面和开始菜单会多出 <b>骨匠 SOULFORGE</b></li>
+            <li>真的是个 Windows 程序：<b>自带浏览器内核</b>，不用装 Chrome / Edge，不用联网，双击就开</li>
             <li>所有下拉框都改成<b>点开折叠列表</b>，选一项就收起，适合鼠标</li>
-            <li>顶栏有撤销 / 回退 / 保存，并标着快捷键 <b>Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</b></li>
+            <li>顶栏有撤销 / 回退 / 保存，并标着快捷键 <b>Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</b>；导出时弹系统「另存为」</li>
+            <li>卸载走「设置 → 应用」；工程数据在 <b>%APPDATA%\SoulForge</b>，卸载不会删</li>
           </ul>
-          <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器：顶栏撤销 / 回退 / 保存带快捷键，下拉为折叠面板"></a><figcaption>电脑版：顶栏 ↶ ↷ 💾 标着快捷键；下拉改成折叠面板，未启用项灰显</figcaption></figure>
+          <figure class="thumb"><a href="files/pc-window.png" target="_blank" rel="noopener"><img src="files/pc-window.png" alt="电脑版程序窗口：顶栏撤销 / 回退 / 保存带快捷键，左栏房间与图层，中间画布，右侧属性面板"></a><figcaption>电脑版程序窗口：顶栏 ↶ ↷ 💾 标着快捷键；左栏房间 / 图层，中间画布，右侧属性</figcaption></figure>
         </div>
-        <div class="act"><a href="files/soulforge-pc-v0.1.0beta.zip" download="SoulForge-PC-v0.1.0beta.zip" class="btn y big" data-dl="pc">↓ 下载电脑版 · 5.3 MB</a></div>
-        <div class="sha">SHA-256 95d6061b729571f4d3f95058560edd16f0013b1270ddbf53861e9d15f0ea6ea8</div>
+        <div class="act"><button class="btn y big" data-dl="pc">↓ 下载电脑版安装包 · 75.3 MB</button></div>
+        <div class="sha">SHA-256 8c503479a492f11b1ad7210be649518fea25b0fa0519f6d142d990fd9fcc3956</div>
       </div>
 
     </div>
@@ -319,8 +305,8 @@ footer a:hover{color:#fff}
 <section id="templates" class="mini">
   <div class="wrap minirow">
     <span class="minilabel">附带空模板</span>
-    <a href="files/battle-template.zip" download="战斗模板.zip" class="btn xs" data-dl="battle">🧩 战斗模板.zip · 4.3 KB</a>
-    <a href="files/puzzle-template.zip" download="谜题模板.zip" class="btn xs" data-dl="puzzle">🧩 谜题模板.zip · 5.1 KB</a>
+    <button class="btn xs" data-dl="battle">🧩 战斗模板.zip · 4.3 KB</button>
+    <button class="btn xs" data-dl="puzzle">🧩 谜题模板.zip · 5.1 KB</button>
     <span class="minihint">下载后把后缀改成 .utbattle / .utpuzzle 就能在编辑器里导入；模板只有结构，内容是空的，照着 README 填。</span>
   </div>
 </section>
@@ -352,6 +338,7 @@ footer a:hover{color:#fff}
       <div class="row">
         <div class="v">v0.1.0beta<small>本版 · 手机版与电脑版同版</small></div>
         <ul>
+          <li><b>电脑版换成真正的 Windows 程序</b>：不再借浏览器开网页，改成独立的 <b>.exe 安装包</b>（自带内核、自己的窗口 / 图标 / 任务栏），装完从桌面或开始菜单打开</li>
           <li><b>电脑版移植</b>：宽屏两栏布局，十页签平铺，所有下拉框改成折叠 / 展开的选项面板（当前项打勾，Esc 或点空白收起）</li>
           <li><b>全局撤销 / 回退 / 保存</b>：手机在左侧竖条，电脑在顶栏并标出 Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</li>
           <li><b>商店房间</b>：新建房间时多一类「商店」，暂时灰着不启用；顶部也多一个灰色「商店」页签占位</li>
@@ -405,9 +392,7 @@ footer a:hover{color:#fff}
 <section id="tutorial">
   <div class="wrap">
     <div class="shead"><span class="snum">05 //</span><h2>使用教程</h2><span class="sub">v0.1.0beta · 手机版和电脑版都写在里面</span><span class="right"><a href="#top" style="color:var(--dim);text-decoration:none">回到顶部 ↑</a></span></div>
-    <details class="tutwrap" id="tutbox">
-<summary>📖 展开完整教程 · 27 章 <span class="hint">手机版 / 电脑版全流程，从装软件到导出游戏</span></summary>
-<article class="doc">
+    <article class="doc">
 <details class="toc"><summary>章节目录 · 27 章（点开跳转）</summary><ol><li><a href="#demo">一、三分钟做完第一个 Demo</a></li><li><a href="#_1">二、界面总览</a></li><li><a href="#_3">三、工程与素材</a></li><li><a href="#_4">四、四类房间</a></li><li><a href="#_5">五、步行房间</a></li><li><a href="#_6">六、玩家组件页</a></li><li><a href="#_7">七、碰撞箱</a></li><li><a href="#_8">八、传送门</a></li><li><a href="#_9">九、事件框架</a></li><li><a href="#_10">十、存档点</a></li><li><a href="#_12">十一、战斗房间</a></li><li><a href="#_13">十二、文本房间（标题菜单 / 名字 / 设置）</a></li><li><a href="#_14">十三、动画房间</a></li><li><a href="#_15">十四、背包与逻辑</a></li><li><a href="#_16">十五、试玩与导出</a></li><li><a href="#v1738-8">十六、v17.38 新功能：颜色码、8 件套边框、组件选择与字号</a></li><li><a href="#v1739">十七、v17.39 新功能：物件图层与出生点修复</a></li><li><a href="#v1740">十八、v17.40 新功能：房间独立战斗界面、空背包与文字动画</a></li><li><a href="#v1741-deltarune-11">十九、v17.41 新功能：Deltarune 风默认战斗控件（1:1 预设）</a></li><li><a href="#v1742">二十、v17.42 新功能：报错条可关闭 + 修复点选画布报错</a></li><li><a href="#v1743">二十一、v17.43 新功能：音效全可换 + 战斗字幕独立部件</a></li><li><a href="#v1744">二十二、v17.44 新功能：背包组件可删、战斗提示文字直改、房间背景音乐</a></li><li><a href="#v1745">二十三、v17.45 新功能：四个战斗按钮改成贴图 + 素材库报错修复</a></li><li><a href="#v1746">二十四、v17.46 新功能：矮屏素材卡片 + 战斗页房间列表</a></li><li><a href="#_19">二十五、常见问题</a></li><li><a href="#_24">二十六、推荐制作顺序</a></li><li><a href="#windowsv010beta">二十七、电脑版（Windows，v0.1.0beta 起）</a></li></ol></details>
 <blockquote>
 <p>适用版本：v0.1.0beta（版本号已固定，后续改动不再换号，看更新说明即可）（alpha 测试结束、正式发布时版本号改为 1.0.0）。
@@ -3278,13 +3263,23 @@ FPS 60
 </ol>
 <hr />
 <h2 id="windowsv010beta">二十七、电脑版（Windows，v0.1.0beta 起）</h2>
-<p>手机版和电脑版是<strong>同一套编辑器</strong>，只是电脑上按鼠标习惯重新排版了。APK 里也是同一份代码，插到电脑上打开就自动切到电脑版，不用装两个东西。</p>
-<h3 id="271">27.1 怎么打开</h3>
-<p>下载 <code>SoulForge-PC-v0.1.0beta.zip</code>，<strong>整个文件夹解压</strong>，然后双击 <code>启动 SOULFORGE 电脑版.bat</code>。</p>
-<p>电脑版只做 Windows：用的是系统里的 Chrome / Edge，不另装运行库，也不用联网。</p>
-<p>启动脚本会用 <strong>Chrome / Edge 的应用窗口</strong>打开：没有地址栏、没有标签页，窗口关掉就是关掉，看起来就是一个独立软件。找不到 Chrome / Edge 时退回默认浏览器打开（带地址栏，功能一样）。</p>
+<p>手机版和电脑版是<strong>同一套编辑器代码</strong>，只是电脑上按鼠标习惯重新排版了，外面套的壳不同：手机是 APK，电脑是 Windows 安装包（自带内核，真的 .exe）。两边的工程可以用「导出 / 导入工程包」互相搬。</p>
+<h3 id="271">27.1 怎么装、怎么开</h3>
+<p>下载 <code>SoulForge-Setup-v0.1.0beta.exe</code>（Windows 10 / 11 64 位），双击安装：</p>
+<ol>
+<li>点「下一步」，想换位置就换个目录（默认 <code>%LOCALAPPDATA%\Programs\SOULFORGE</code>，不写 C 盘系统目录、不用管理员权限）；</li>
+<li>装完桌面和开始菜单会多出 <strong>骨匠 SOULFORGE</strong> 图标，双击就是编辑器；</li>
+<li>首次打开 Windows 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」（程序没买签名证书，不是病毒）。</li>
+</ol>
+<p>电脑版现在是<strong>真正的 Windows 程序</strong>，不是拿浏览器开网页：</p>
+<ul>
+<li>自带浏览器内核，<strong>不需要装 Chrome / Edge</strong>，也不用联网，双击就开；</li>
+<li>自己的窗口、图标、任务栏项，没有地址栏 / 标签页 / 浏览器菜单；</li>
+<li>同一时间只开一个窗口，重复双击会把已经开着的窗口叫到前面；</li>
+<li>卸载走「设置 → 应用 → 骨匠 SOULFORGE」，或者安装目录里的 <code>uninstall.exe</code>。</li>
+</ul>
 <blockquote>
-<p>必须用 Chrome / Edge / Chromium 内核。Firefox 在本地文件模式下不给用本地数据库，工程列表会读不出来。</p>
+<p>不想装也能用：解压版压缩包（<code>SoulForge-Windows-v0.1.0beta.zip</code>）解压后直接双击里面的 <code>SoulForge.exe</code>，功能完全一样，只是没有开始菜单快捷方式。</p>
 </blockquote>
 <h3 id="272">27.2 布局变化</h3>
 <ul>
@@ -3309,12 +3304,12 @@ FPS 60
 </ul>
 <p>选择结果和原来完全一样：工程数据、导出结果、手机版打开都不受影响。</p>
 <h3 id="274">27.4 工程存在哪</h3>
-<p>存在浏览器本地（IndexedDB），Windows 在 <code>%LocalAppData%\SoulForgePC</code>。</p>
-<p>换电脑搬工程：工程库 → 卡片「⋯」→ <strong>导出工程包</strong>，另一台 <strong>导入工程包</strong>。</p>
+<p>存在程序自己的本地数据库里（IndexedDB），Windows 在 <code>%APPDATA%\SoulForge</code>（以前借浏览器那版在 <code>%LocalAppData%\SoulForgePC</code>，两处不互通）。</p>
+<p>换电脑搬工程：工程库 → 卡片「⋯」→ <strong>导出工程包</strong>，另一台 <strong>导入工程包</strong>。导出的工程包会弹系统「另存为」窗口，自己选位置。</p>
 <h3 id="275">27.5 手机版会不会变</h3>
 <p>不会。触屏 / 安卓 App / 窄窗口下电脑版这一层完全不生效，还是原来的一栏一栏和原生下拉。</p>
+<p>电脑版的安装包和解压版用的是<strong>同一份编辑器代码</strong>（同一个 <code>app/</code> 目录），只是外面套的壳不同：安装包多了安装 / 卸载流程，解压版拷走就能用。</p>
     </article>
-</details>
   </div>
 </section>
 </main>
@@ -3333,20 +3328,52 @@ FPS 60
 </footer>
 
 <script>
-
-/* ===== 教程默认折叠：带 #锚点 进入时自动展开 ===== */
-function syncTut(){
-  var d = document.getElementById('tutbox');
-  if (!d || !location.hash) return;
-  var t = document.getElementById(location.hash.slice(1));
-  if (!t) return;
-  if (t === d || d.contains(t) || (t.querySelector && t.querySelector('#tutbox'))) d.open = true;
-}
-window.addEventListener('hashchange', syncTut);
-document.addEventListener('DOMContentLoaded', syncTut);
-syncTut();
 /* ===== 下载：把内嵌的文件转成 Blob 再触发下载 ===== */
-// 下载按钮直接指向 files/ 下的文件，无需 JS
+var FILES = {
+  apk:    {id:'f-apk',    name:'SoulForge-v0.1.0beta.apk',       type:'application/vnd.android.package-archive'},
+  pc:     {id:'f-pc',     name:'SoulForge-PC-v0.1.0beta.zip',    type:'application/zip'},
+  battle: {id:'f-battle', name:'战斗模板.zip',                    type:'application/zip'},
+  puzzle: {id:'f-puzzle', name:'谜题模板.zip',                    type:'application/zip'}
+};
+var CACHE = {};
+function raw(key){
+  if (CACHE[key]) return CACHE[key];
+  var el = document.getElementById(FILES[key].id);
+  var s = (el.textContent || '').replace(/\s+/g, '');
+  CACHE[key] = s;
+  return s;
+}
+function toBlob(b64, type){
+  var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+  for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], {type: type});
+}
+function download(key, btn){
+  var f = FILES[key];
+  var old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在准备文件…'; }
+  setTimeout(function(){
+    try {
+      var blob = toBlob(raw(key), f.type);
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 120000);
+      if (btn) { btn.textContent = '✅ 已开始下载 · 再点一次可重下'; }
+    } catch (e) {
+      if (btn) { btn.textContent = '❌ 浏览器内存不足，换 Chrome 再试'; }
+    }
+    setTimeout(function(){ if (btn) { btn.disabled = false; btn.textContent = old; } }, 2600);
+  }, 30);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-dl]');
+  if (!b) return;
+  ev.preventDefault();
+  download(b.getAttribute('data-dl'), b);
+});
+
 /* ===== QQ 群号复制 ===== */
 var qqBtn = document.getElementById('copyqq');
 if (qqBtn) qqBtn.addEventListener('click', function(){
@@ -3366,5 +3393,29 @@ if (qqBtn) qqBtn.addEventListener('click', function(){
 </script>
 
 <!-- ===== 内嵌的下载文件（base64，不参与渲染） ===== -->
+<script type="text/plain" id="f-apk"></script>
+<script type="text/plain" id="f-pc"></script>
+<script type="text/plain" id="f-battle"></script>
+<script type="text/plain" id="f-puzzle"></script>
+
+<!-- ===== 线上版：下载直接走仓库 files/ ===== -->
+<script>
+var SF_FILES = {"apk":"files/SoulForge-v0.1.0beta.apk","pc":"files/SoulForge-Setup-v0.1.0beta.exe","battle":"files/battle-template.zip","puzzle":"files/puzzle-template.zip"};
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-dl]');
+  if (!b) return;
+  var key = b.getAttribute('data-dl'), url = SF_FILES[key];
+  if (!url) return;
+  ev.preventDefault(); ev.stopPropagation();
+  var old = b.textContent;
+  b.disabled = true; b.textContent = '\u23f3 \u5f00\u59cb\u4e0b\u8f7d\u2026';
+  var a = document.createElement('a');
+  a.href = url; a.download = url.split('/').pop();
+  document.body.appendChild(a); a.click(); a.remove();
+  b.textContent = '\u2705 \u5df2\u5f00\u59cb\u4e0b\u8f7d \u00b7 \u518d\u70b9\u4e00\u6b21\u53ef\u91cd\u4e0b';
+  setTimeout(function(){ b.disabled = false; b.textContent = old; }, 2600);
+}, true);
+</script>
+
 </body>
 </html>
