@@ -169,21 +169,6 @@ section{padding:52px 0;border-top:2px solid var(--line);scroll-margin-top:72px}
 .doc ul,.doc ol,.doc li{overflow-wrap:anywhere}
 .doc p{overflow-wrap:anywhere}
 
-/* ---------- 教程：默认折叠 ---------- */
-.tutwrap{margin:0 0 30px;background:#050506;box-shadow:0 0 0 2px #2a2a33}
-.tutwrap>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
-  padding:16px 18px;margin:2px;font-weight:700;letter-spacing:1px;color:var(--yellow);font-size:15px;box-shadow:0 0 0 2px var(--yellow)}
-.tutwrap>summary::-webkit-details-marker{display:none}
-.tutwrap>summary::before{content:"\25B8 ";color:var(--yellow)}
-.tutwrap>summary:hover{background:var(--yellow);color:#000}
-.tutwrap>summary:hover::before{color:#000}
-.tutwrap[open]>summary::before{content:"\25BE ";color:var(--dim)}
-.tutwrap[open]>summary{margin-bottom:0;box-shadow:0 0 0 2px #2a2a33;border-bottom:2px dashed #2a2a33}
-.tutwrap>summary .hint{color:var(--dim);font-weight:400;font-size:12.5px;letter-spacing:0}
-.tutwrap>summary:hover .hint{color:#000}
-.tutwrap>article.doc{max-width:900px;padding:24px 18px 30px}
-.tutwrap .toc{margin-top:0}
-
 /* ---------- 教程目录 ---------- */
 .toc{box-shadow:0 0 0 2px #3a3a46;padding:0 16px 4px;margin:0 0 26px;font-size:13px}
 .toc>summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--yellow);letter-spacing:1px;list-style:none}
@@ -237,7 +222,7 @@ footer a:hover{color:#fff}
 <body id="top">
 
 <!-- ===== 最顶端：教程文档入口 ===== -->
-<a class="docbar" href="#tutorial"><span class="di">📖</span> 使用教程文档 · 从装软件到导出游戏（手机版 / 电脑版全流程） <span class="dar">点开看</span></a>
+<a class="docbar" href="#tutorial"><span class="di">📖</span> 使用教程文档 · 从装软件到导出游戏（手机版 / 电脑版全流程） <span class="dar">直接看</span></a>
 
 <header>
   <div class="wrap hd">
@@ -289,8 +274,8 @@ footer a:hover{color:#fff}
           </ul>
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" alt="手机版编辑器：左侧撤销 / 回退 / 保存竖条，顶部灰色商店页签"></a><figcaption>手机版横屏：左侧 ↶ ↷ 💾 竖条，顶栏「商店」暂时灰着（编辑界面还没做）</figcaption></figure>
         </div>
-        <div class="act"><a href="files/SoulForge-v0.1.0beta.apk" download="SoulForge-v0.1.0beta.apk" class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.4 MB</a></div>
-        <div class="sha">SHA-256 6220d365f3edf2fb0b4ad4906f7f6db545b67666d66650a6acab63e15e7a8af3</div>
+        <div class="act"><button class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.4 MB</button></div>
+        <div class="sha">SHA-256 a688a8e9259fed254248d45d5a616b8f380945b6c76b7be8133508328e64d275</div>
       </div>
 
       <!-- 电脑版 -->
@@ -307,8 +292,8 @@ footer a:hover{color:#fff}
           </ul>
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器：顶栏撤销 / 回退 / 保存带快捷键，下拉为折叠面板"></a><figcaption>电脑版：顶栏 ↶ ↷ 💾 标着快捷键；下拉改成折叠面板，未启用项灰显</figcaption></figure>
         </div>
-        <div class="act"><a href="files/soulforge-pc-v0.1.0beta.zip" download="SoulForge-PC-v0.1.0beta.zip" class="btn y big" data-dl="pc">↓ 下载电脑版 · 5.3 MB</a></div>
-        <div class="sha">SHA-256 4cbfdf271ce27262da2a8aca8832636bb2c2e9c4a0b9f959e8506aee43e9b40d</div>
+        <div class="act"><button class="btn y big" data-dl="pc">↓ 下载电脑版 · 5.3 MB</button></div>
+        <div class="sha">SHA-256 95d6061b729571f4d3f95058560edd16f0013b1270ddbf53861e9d15f0ea6ea8</div>
       </div>
 
     </div>
@@ -319,8 +304,8 @@ footer a:hover{color:#fff}
 <section id="templates" class="mini">
   <div class="wrap minirow">
     <span class="minilabel">附带空模板</span>
-    <a href="files/battle-template.zip" download="战斗模板.zip" class="btn xs" data-dl="battle">🧩 战斗模板.zip · 4.3 KB</a>
-    <a href="files/puzzle-template.zip" download="谜题模板.zip" class="btn xs" data-dl="puzzle">🧩 谜题模板.zip · 5.1 KB</a>
+    <button class="btn xs" data-dl="battle">🧩 战斗模板.zip · 4.3 KB</button>
+    <button class="btn xs" data-dl="puzzle">🧩 谜题模板.zip · 5.1 KB</button>
     <span class="minihint">下载后把后缀改成 .utbattle / .utpuzzle 就能在编辑器里导入；模板只有结构，内容是空的，照着 README 填。</span>
   </div>
 </section>
@@ -405,9 +390,7 @@ footer a:hover{color:#fff}
 <section id="tutorial">
   <div class="wrap">
     <div class="shead"><span class="snum">05 //</span><h2>使用教程</h2><span class="sub">v0.1.0beta · 手机版和电脑版都写在里面</span><span class="right"><a href="#top" style="color:var(--dim);text-decoration:none">回到顶部 ↑</a></span></div>
-    <details class="tutwrap" id="tutbox">
-<summary>📖 展开完整教程 · 27 章 <span class="hint">手机版 / 电脑版全流程，从装软件到导出游戏</span></summary>
-<article class="doc">
+    <article class="doc">
 <details class="toc"><summary>章节目录 · 27 章（点开跳转）</summary><ol><li><a href="#demo">一、三分钟做完第一个 Demo</a></li><li><a href="#_1">二、界面总览</a></li><li><a href="#_3">三、工程与素材</a></li><li><a href="#_4">四、四类房间</a></li><li><a href="#_5">五、步行房间</a></li><li><a href="#_6">六、玩家组件页</a></li><li><a href="#_7">七、碰撞箱</a></li><li><a href="#_8">八、传送门</a></li><li><a href="#_9">九、事件框架</a></li><li><a href="#_10">十、存档点</a></li><li><a href="#_12">十一、战斗房间</a></li><li><a href="#_13">十二、文本房间（标题菜单 / 名字 / 设置）</a></li><li><a href="#_14">十三、动画房间</a></li><li><a href="#_15">十四、背包与逻辑</a></li><li><a href="#_16">十五、试玩与导出</a></li><li><a href="#v1738-8">十六、v17.38 新功能：颜色码、8 件套边框、组件选择与字号</a></li><li><a href="#v1739">十七、v17.39 新功能：物件图层与出生点修复</a></li><li><a href="#v1740">十八、v17.40 新功能：房间独立战斗界面、空背包与文字动画</a></li><li><a href="#v1741-deltarune-11">十九、v17.41 新功能：Deltarune 风默认战斗控件（1:1 预设）</a></li><li><a href="#v1742">二十、v17.42 新功能：报错条可关闭 + 修复点选画布报错</a></li><li><a href="#v1743">二十一、v17.43 新功能：音效全可换 + 战斗字幕独立部件</a></li><li><a href="#v1744">二十二、v17.44 新功能：背包组件可删、战斗提示文字直改、房间背景音乐</a></li><li><a href="#v1745">二十三、v17.45 新功能：四个战斗按钮改成贴图 + 素材库报错修复</a></li><li><a href="#v1746">二十四、v17.46 新功能：矮屏素材卡片 + 战斗页房间列表</a></li><li><a href="#_19">二十五、常见问题</a></li><li><a href="#_24">二十六、推荐制作顺序</a></li><li><a href="#windowsv010beta">二十七、电脑版（Windows，v0.1.0beta 起）</a></li></ol></details>
 <blockquote>
 <p>适用版本：v0.1.0beta（版本号已固定，后续改动不再换号，看更新说明即可）（alpha 测试结束、正式发布时版本号改为 1.0.0）。
@@ -668,6 +651,7 @@ SoulForge 是一款手机横屏 RPG 编辑器，用来制作 Undertale / Deltaru
 <li><strong>物体层</strong>：NPC、箱子、机关、道具等物件。</li>
 </ol>
 <p>每个图层可以设置显示 / 隐藏、锁定。物件按 Y 坐标判断前后遮挡：物件底边比玩家底边更靠下时，会挡在玩家前面。</p>
+<p>除了这三个普通图层，还能加<strong>视差图层</strong>（远处 / 近处），见下面「5.6 视差图层」。</p>
 <hr />
 <h2 id="_5">五、步行房间</h2>
 <h3 id="51">5.1 背景贴图</h3>
@@ -740,6 +724,62 @@ SoulForge 是一款手机横屏 RPG 编辑器，用来制作 Undertale / Deltaru
 <li>如果一个战斗房间都没勾，表示自动使用工程内全部战斗房间。</li>
 </ul>
 <p>所有进入战斗房间的入口都会使用统一过渡：<strong>渐暗 → 黑屏红心 → 战斗渐亮</strong>，不会直接跳战斗。</p>
+<h3 id="56">5.6 视差图层（远处 / 近处）</h3>
+<p>视差 = 图层跟玩家移动的速度和地图本身不一样，看起来就有远近。左栏「图层」右边的 <strong>＋</strong> 点一下，会弹出三个选项：</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>放在哪</th>
+<th>数量</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通图层</td>
+<td>跟原来一样插在列表里</td>
+<td>不限</td>
+<td>和地图同速</td>
+</tr>
+<tr>
+<td>远处图层</td>
+<td>背景层下面，越靠下越远</td>
+<td>最多 3 层</td>
+<td>比地图慢，看起来更远</td>
+</tr>
+<tr>
+<td>近处图层</td>
+<td>物体层上面，永远最顶</td>
+<td>最多 1 层</td>
+<td>比地图快，看起来更近（前景）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>远处图层的距离</strong>：选中远处图层后，右栏「当前图层」下面会出现 <strong>距离 1 / 2 / 3</strong> 三个按钮，相对地图速度分别是 <strong>0.82× / 0.64× / 0.46×</strong>。数字越大越远、移动越慢。远处图层会按距离自动排序（3 在最下面 = 最远，1 紧贴背景层），所以它们的 ▲▼ 是灰的、不用手动调。</p>
+<p><strong>近处图层</strong>：速度约 <strong>1.18×</strong>，画在玩家前面，适合前景草丛、树枝、飘雾、遮住画面边缘的暗角。</p>
+<p><strong>物件也能进近处层</strong>：选中物件后，右栏「所在图层」除了「物件层 / 背景层」，还多一个 <strong>「近处层（永远挡在玩家前面）」</strong>——需要这个房间先加过近处图层。</p>
+<p><strong>画幅（选中就显示）</strong>：选中远处 / 近处图层时，画布上会画出一圈虚线框并标上 <strong>画幅 W×H</strong>，右栏也写着同样数字。画幅算法很简单：</p>
+<blockquote>
+<p><strong>画幅 = 房间大小 × 这一层的速度</strong>，并且<strong>永远以房间中心为中心</strong>。</p>
+</blockquote>
+<ul>
+<li><strong>远处图层</strong>：房间 640×480 时，距离 1 / 2 / 3 的画幅分别是 <strong>525×394 / 410×307 / 294×221</strong>（越远越小），因为它在屏幕上移动得更慢。</li>
+<li><strong>近处图层</strong>：同一房间是 <strong>755×566</strong>（比房间大一圈），因为它跑得比地图快。</li>
+<li>画幅框中心画了一个<strong>十字</strong>，提醒你它是跟房间中心对齐的；框只作尺寸示意，位置不用你摆，进游戏后由摄像机的视差位移自己对齐。</li>
+<li>编辑器里曾经把画幅从房间左上角起算，手机上会和摄像机框叠成一片看不出差别 —— 现在固定居中，尺寸按房间比例缩放，两者一眼能分开。</li>
+</ul>
+<p><strong>贴块 / 物件不能超出画幅框</strong>：拖动、拉手柄缩放、在右栏改 X/Y/宽/高、盖章、换图层、改距离、改房间宽高，这些操作都会把内容<strong>自动夹回框内</strong>（超出时输入框里的数字会被改回实际值）。远处层只能摆中间那块小区域，近处层可以把东西摆到房间外面——只要在它的画幅框内。</p>
+<p><strong>近处图层可以超出房间</strong>：近处层的画幅比房间大，所以摆在房间外面、画幅框里面的贴块 / 物件，编辑器里就画在房间外面（不会被房间边框裁掉），游戏里摄像机跑到边角时也真的会显示出来，适合做前景的大草丛、树枝、暗角。</p>
+<p><strong>透视辅助线开关</strong>：右上角 <strong>⚙ 设置 → 透视辅助线</strong>，<strong>默认开启</strong>。关掉后画布不再画远处 / 近处的画幅虚线框，只剩房间边框和摄像机视野框，截图或专注画图时更干净（不影响游戏里的任何表现）。</p>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>只在<strong>步行房间</strong>生效。其它房间类型没有跟随摄像机，加了也不会动。</li>
+<li>编辑器里<strong>所有图层都按世界坐标摆</strong>（远处 / 近处不再偷偷做视差预览），所以画布上看到的位置就是这层真正的占位；视差效果按 <strong>▶ 试玩</strong> 看，或者直接导出。</li>
+<li>远处图层的内容要<strong>铺满整个画幅框</strong>（它比房间小，所以照框来画就行）；框外不会显示，画多了也会被夹回来。</li>
+<li>远处的框比房间小、以房间中心为中心，所以远处层的内容只能出现在画面中间那一块，别指望它贴到房间四边——那是背景层的活。</li>
+<li>远处 / 近处图层同样可以隐藏、锁定、放贴块，但不能用 ▲▼ 改顺序（顺序按上面的规则固定）。</li>
+</ul>
 <hr />
 <h2 id="_6">六、玩家组件页</h2>
 <p>顶部进入「玩家」页，这里的设置会直接写进工程，试玩和导出 HTML5 时生效。</p>
@@ -3257,7 +3297,6 @@ FPS 60
 <h3 id="275">27.5 手机版会不会变</h3>
 <p>不会。触屏 / 安卓 App / 窄窗口下电脑版这一层完全不生效，还是原来的一栏一栏和原生下拉。</p>
     </article>
-</details>
   </div>
 </section>
 </main>
@@ -3276,19 +3315,52 @@ FPS 60
 </footer>
 
 <script>
-
-/* ===== 教程默认折叠：带 #锚点进入时自动展开 ===== */
-function syncTut(){
-  var d = document.getElementById('tutbox');
-  if (!d || !location.hash) return;
-  var t = document.getElementById(location.hash.slice(1));
-  if (!t) return;
-  if (t === d || d.contains(t) || (t.querySelector && t.querySelector('#tutbox'))) d.open = true;
+/* ===== 下载：把内嵌的文件转成 Blob 再触发下载 ===== */
+var FILES = {
+  apk:    {id:'f-apk',    name:'SoulForge-v0.1.0beta.apk',       type:'application/vnd.android.package-archive'},
+  pc:     {id:'f-pc',     name:'SoulForge-PC-v0.1.0beta.zip',    type:'application/zip'},
+  battle: {id:'f-battle', name:'战斗模板.zip',                    type:'application/zip'},
+  puzzle: {id:'f-puzzle', name:'谜题模板.zip',                    type:'application/zip'}
+};
+var CACHE = {};
+function raw(key){
+  if (CACHE[key]) return CACHE[key];
+  var el = document.getElementById(FILES[key].id);
+  var s = (el.textContent || '').replace(/\s+/g, '');
+  CACHE[key] = s;
+  return s;
 }
-window.addEventListener('hashchange', syncTut);
-document.addEventListener('DOMContentLoaded', syncTut);
-syncTut();
-// 下载按钮直接指向 files/ 下的文件，无需 JS
+function toBlob(b64, type){
+  var bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+  for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], {type: type});
+}
+function download(key, btn){
+  var f = FILES[key];
+  var old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在准备文件…'; }
+  setTimeout(function(){
+    try {
+      var blob = toBlob(raw(key), f.type);
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 120000);
+      if (btn) { btn.textContent = '✅ 已开始下载 · 再点一次可重下'; }
+    } catch (e) {
+      if (btn) { btn.textContent = '❌ 浏览器内存不足，换 Chrome 再试'; }
+    }
+    setTimeout(function(){ if (btn) { btn.disabled = false; btn.textContent = old; } }, 2600);
+  }, 30);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-dl]');
+  if (!b) return;
+  ev.preventDefault();
+  download(b.getAttribute('data-dl'), b);
+});
+
 /* ===== QQ 群号复制 ===== */
 var qqBtn = document.getElementById('copyqq');
 if (qqBtn) qqBtn.addEventListener('click', function(){
@@ -3308,5 +3380,29 @@ if (qqBtn) qqBtn.addEventListener('click', function(){
 </script>
 
 <!-- ===== 内嵌的下载文件（base64，不参与渲染） ===== -->
+<script type="text/plain" id="f-apk"></script>
+<script type="text/plain" id="f-pc"></script>
+<script type="text/plain" id="f-battle"></script>
+<script type="text/plain" id="f-puzzle"></script>
+
+<!-- ===== 线上版：下载直接走仓库 files/ ===== -->
+<script>
+var SF_FILES = {"apk":"files/SoulForge-v0.1.0beta.apk","pc":"files/soulforge-pc-v0.1.0beta.zip","battle":"files/battle-template.zip","puzzle":"files/puzzle-template.zip"};
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-dl]');
+  if (!b) return;
+  var key = b.getAttribute('data-dl'), url = SF_FILES[key];
+  if (!url) return;
+  ev.preventDefault(); ev.stopPropagation();
+  var old = b.textContent;
+  b.disabled = true; b.textContent = '\u23f3 \u5f00\u59cb\u4e0b\u8f7d\u2026';
+  var a = document.createElement('a');
+  a.href = url; a.download = url.split('/').pop();
+  document.body.appendChild(a); a.click(); a.remove();
+  b.textContent = '\u2705 \u5df2\u5f00\u59cb\u4e0b\u8f7d \u00b7 \u518d\u70b9\u4e00\u6b21\u53ef\u91cd\u4e0b';
+  setTimeout(function(){ b.disabled = false; b.textContent = old; }, 2600);
+}, true);
+</script>
+
 </body>
 </html>
