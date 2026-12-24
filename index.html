@@ -249,7 +249,7 @@ footer a:hover{color:#fff}
     <p class="lead">在手机或电脑上直接把游戏做出来：<b>画房间、摆碰撞、写对话、配战斗、搭谜题</b>，做完一键导出成 <b>APK</b> 或 <b>电脑软件</b>。软件本身不带任何素材，用的都是你自己的图；编辑器界面按原版 UNDERTALE 的黑白像素来做。</p>
     <div class="os">
       <span class="oschip k"><i>📱</i> 手机版 · Android 7.0+ · 装 APK 即用</span>
-      <span class="oschip k"><i>💻</i> 电脑版 · Windows 10 / 11 · 安装即用</span>
+      <span class="oschip k"><i>💻</i> 电脑版 · Windows 10 / 11 · 解压即用</span>
     </div>
   </div>
 </section>
@@ -280,22 +280,20 @@ footer a:hover{color:#fff}
 
       <!-- 电脑版 -->
       <div class="vcard pc">
-        <div class="head"><span class="vtag">电脑版 · Windows</span><span class="osname">Windows 10 / 11 64 位 · 安装即用</span></div>
+        <div class="head"><span class="vtag">电脑版 · Windows</span><span class="osname">Windows 10 / 11 · 宽屏两栏</span></div>
         <div class="body">
-          <h3>💻 SoulForge 电脑版（Windows 安装包）</h3>
-          <div class="file">SoulForge-Setup-v0.1.0beta.exe · 75.3 MB</div>
+          <h3>💻 SoulForge 电脑版（Windows）</h3>
+          <div class="file">SoulForge-PC-v0.1.0beta.zip · 5.3 MB</div>
           <ul>
-            <li>双击安装包，选个目录一路「下一步」，桌面和开始菜单会多出 <b>骨匠 SOULFORGE</b></li>
-            <li>真的是个 Windows 程序：<b>自带浏览器内核</b>，不用装 Chrome / Edge，不用联网，双击就开</li>
+            <li>右键全部解压，再双击 <b>启动 SOULFORGE 电脑版.bat</b>，不用装运行库、不用联网</li>
+            <li>用电脑里的 <b>Chrome 或 Edge</b> 打开（Firefox 读不了本地工程，会报错）</li>
             <li>所有下拉框都改成<b>点开折叠列表</b>，选一项就收起，适合鼠标</li>
-            <li>顶栏有撤销 / 回退 / 保存，并标着快捷键 <b>Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</b>；导出时弹系统「另存为」</li>
-            <li>卸载走「设置 → 应用」；工程数据在 <b>%APPDATA%\SoulForge</b>，卸载不会删</li>
+            <li>顶栏有撤销 / 回退 / 保存，并标着快捷键 <b>Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</b></li>
           </ul>
-          <figure class="thumb"><a href="files/pc-window.png" target="_blank" rel="noopener"><img src="files/pc-window.png" alt="电脑版程序窗口：顶栏撤销 / 回退 / 保存带快捷键，左栏房间与图层，中间画布，右侧属性面板"></a><figcaption>电脑版程序窗口：顶栏 ↶ ↷ 💾 标着快捷键；左栏房间 / 图层，中间画布，右侧属性</figcaption></figure>
+          <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器：顶栏撤销 / 回退 / 保存带快捷键，下拉为折叠面板"></a><figcaption>电脑版：顶栏 ↶ ↷ 💾 标着快捷键；下拉改成折叠面板，未启用项灰显</figcaption></figure>
         </div>
-        <div class="act"><button class="btn y big" data-dl="pc">↓ 下载电脑版安装包 · 75.3 MB</button></div>
-        <div class="sha">SHA-256 8c503479a492f11b1ad7210be649518fea25b0fa0519f6d142d990fd9fcc3956</div>
-        <div class="sha" style="margin-top:8px">不想安装？下 <a href="https://github.com/YZZXHawa/YZZXHawa.github.io/releases/download/v0.1.0beta/SoulForge-Windows-v0.1.0beta.zip" style="color:var(--yellow)">解压版 zip · 103.8 MB</a>，全部解压后双击 SoulForge.exe，功能一样</div>
+        <div class="act"><button class="btn y big" data-dl="pc">↓ 下载电脑版 · 5.3 MB</button></div>
+        <div class="sha">SHA-256 5c7ca8efb822ebbf7dfa506dfaab150fcc907dde95d9df2f4a968d2b6f3323cb</div>
       </div>
 
     </div>
@@ -339,7 +337,6 @@ footer a:hover{color:#fff}
       <div class="row">
         <div class="v">v0.1.0beta<small>本版 · 手机版与电脑版同版</small></div>
         <ul>
-          <li><b>电脑版换成真正的 Windows 程序</b>：不再借浏览器开网页，改成独立的 <b>.exe 安装包</b>（自带内核、自己的窗口 / 图标 / 任务栏），装完从桌面或开始菜单打开</li>
           <li><b>电脑版移植</b>：宽屏两栏布局，十页签平铺，所有下拉框改成折叠 / 展开的选项面板（当前项打勾，Esc 或点空白收起）</li>
           <li><b>全局撤销 / 回退 / 保存</b>：手机在左侧竖条，电脑在顶栏并标出 Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</li>
           <li><b>商店房间</b>：新建房间时多一类「商店」，暂时灰着不启用；顶部也多一个灰色「商店」页签占位</li>
@@ -3264,23 +3261,13 @@ FPS 60
 </ol>
 <hr />
 <h2 id="windowsv010beta">二十七、电脑版（Windows，v0.1.0beta 起）</h2>
-<p>手机版和电脑版是<strong>同一套编辑器代码</strong>，只是电脑上按鼠标习惯重新排版了，外面套的壳不同：手机是 APK，电脑是 Windows 安装包（自带内核，真的 .exe）。两边的工程可以用「导出 / 导入工程包」互相搬。</p>
-<h3 id="271">27.1 怎么装、怎么开</h3>
-<p>下载 <code>SoulForge-Setup-v0.1.0beta.exe</code>（Windows 10 / 11 64 位），双击安装：</p>
-<ol>
-<li>点「下一步」，想换位置就换个目录（默认 <code>%LOCALAPPDATA%\Programs\SOULFORGE</code>，不写 C 盘系统目录、不用管理员权限）；</li>
-<li>装完桌面和开始菜单会多出 <strong>骨匠 SOULFORGE</strong> 图标，双击就是编辑器；</li>
-<li>首次打开 Windows 可能提示「已保护你的电脑」，点「更多信息 → 仍要运行」（程序没买签名证书，不是病毒）。</li>
-</ol>
-<p>电脑版现在是<strong>真正的 Windows 程序</strong>，不是拿浏览器开网页：</p>
-<ul>
-<li>自带浏览器内核，<strong>不需要装 Chrome / Edge</strong>，也不用联网，双击就开；</li>
-<li>自己的窗口、图标、任务栏项，没有地址栏 / 标签页 / 浏览器菜单；</li>
-<li>同一时间只开一个窗口，重复双击会把已经开着的窗口叫到前面；</li>
-<li>卸载走「设置 → 应用 → 骨匠 SOULFORGE」，或者安装目录里的 <code>uninstall.exe</code>。</li>
-</ul>
+<p>手机版和电脑版是<strong>同一套编辑器</strong>，只是电脑上按鼠标习惯重新排版了。APK 里也是同一份代码，插到电脑上打开就自动切到电脑版，不用装两个东西。</p>
+<h3 id="271">27.1 怎么打开</h3>
+<p>下载 <code>SoulForge-PC-v0.1.0beta.zip</code>，<strong>整个文件夹解压</strong>，然后双击 <code>启动 SOULFORGE 电脑版.bat</code>。</p>
+<p>电脑版只做 Windows：用的是系统里的 Chrome / Edge，不另装运行库，也不用联网。</p>
+<p>启动脚本会用 <strong>Chrome / Edge 的应用窗口</strong>打开：没有地址栏、没有标签页，窗口关掉就是关掉，看起来就是一个独立软件。找不到 Chrome / Edge 时退回默认浏览器打开（带地址栏，功能一样）。</p>
 <blockquote>
-<p>不想装也能用：解压版压缩包（<code>SoulForge-Windows-v0.1.0beta.zip</code>）解压后直接双击里面的 <code>SoulForge.exe</code>，功能完全一样，只是没有开始菜单快捷方式。</p>
+<p>必须用 Chrome / Edge / Chromium 内核。Firefox 在本地文件模式下不给用本地数据库，工程列表会读不出来。</p>
 </blockquote>
 <h3 id="272">27.2 布局变化</h3>
 <ul>
@@ -3305,11 +3292,10 @@ FPS 60
 </ul>
 <p>选择结果和原来完全一样：工程数据、导出结果、手机版打开都不受影响。</p>
 <h3 id="274">27.4 工程存在哪</h3>
-<p>存在程序自己的本地数据库里（IndexedDB），Windows 在 <code>%APPDATA%\SoulForge</code>（以前借浏览器那版在 <code>%LocalAppData%\SoulForgePC</code>，两处不互通）。</p>
-<p>换电脑搬工程：工程库 → 卡片「⋯」→ <strong>导出工程包</strong>，另一台 <strong>导入工程包</strong>。导出的工程包会弹系统「另存为」窗口，自己选位置。</p>
+<p>存在浏览器本地（IndexedDB），Windows 在 <code>%LocalAppData%\SoulForgePC</code>。</p>
+<p>换电脑搬工程：工程库 → 卡片「⋯」→ <strong>导出工程包</strong>，另一台 <strong>导入工程包</strong>。</p>
 <h3 id="275">27.5 手机版会不会变</h3>
 <p>不会。触屏 / 安卓 App / 窄窗口下电脑版这一层完全不生效，还是原来的一栏一栏和原生下拉。</p>
-<p>电脑版的安装包和解压版用的是<strong>同一份编辑器代码</strong>（同一个 <code>app/</code> 目录），只是外面套的壳不同：安装包多了安装 / 卸载流程，解压版拷走就能用。</p>
     </article>
   </div>
 </section>
@@ -3401,7 +3387,7 @@ if (qqBtn) qqBtn.addEventListener('click', function(){
 
 <!-- ===== 线上版：下载直接走仓库 files/ ===== -->
 <script>
-var SF_FILES = {"apk":"files/SoulForge-v0.1.0beta.apk","pc":"files/SoulForge-Setup-v0.1.0beta.exe","battle":"files/battle-template.zip","puzzle":"files/puzzle-template.zip"};
+var SF_FILES = {"apk":"files/SoulForge-v0.1.0beta.apk","pc":"files/soulforge-pc-v0.1.0beta.zip","battle":"files/battle-template.zip","puzzle":"files/puzzle-template.zip"};
 document.addEventListener('click', function(ev){
   var b = ev.target.closest('[data-dl]');
   if (!b) return;
