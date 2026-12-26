@@ -264,7 +264,7 @@ footer a:hover{color:#fff}
     <p class="lead">在手机或电脑上直接把游戏做出来：<b>画房间、摆碰撞、写对话、配战斗、搭谜题</b>，做完一键导出成 <b>APK</b> 或 <b>电脑软件</b>。软件本身不带任何素材，用的都是你自己的图；编辑器界面按原版 UNDERTALE 的黑白像素来做。</p>
     <div class="os">
       <span class="oschip k"><i>📱</i> 手机版 · Android 7.0+ · 装 APK 即用</span>
-      <span class="oschip k"><i>💻</i> 电脑版 · Windows 10 / 11 · 解压即用</span>
+      <span class="oschip k"><i>💻</i> 电脑版 · Windows · 单文件 exe，双击即用</span>
     </div>
   </div>
 </section>
@@ -295,20 +295,21 @@ footer a:hover{color:#fff}
 
       <!-- 电脑版 -->
       <div class="vcard pc">
-        <div class="head"><span class="vtag">电脑版 · Windows</span><span class="osname">Windows 10 / 11 · 宽屏两栏</span></div>
+        <div class="head"><span class="vtag">电脑版 · Windows</span><span class="osname">Windows 10 / 11 64 位 · 单个 exe</span></div>
         <div class="body">
-          <h3>💻 SoulForge 电脑版（Windows）</h3>
-          <div class="file">SoulForge-PC-v0.1.0beta.zip · 5.3 MB</div>
+          <h3>💻 SoulForge 电脑版（Windows 程序）</h3>
+          <div class="file">SoulForge-Windows-v0.1.0beta.exe · 17.3 MB</div>
           <ul>
-            <li>右键全部解压，再双击 <b>启动 SOULFORGE 电脑版.bat</b>，不用装运行库、不用联网</li>
-            <li>用电脑里的 <b>Chrome 或 Edge</b> 打开（Firefox 读不了本地工程，会报错）</li>
+            <li>就一个 <b>.exe</b>，双击就是窗口，<b>没有 bat、不开浏览器</b>，不用联网</li>
+            <li>界面用系统自带的 WebView2 渲染（Win10 / 11 一般已内置），不用另装 Chrome / Edge</li>
             <li>所有下拉框都改成<b>点开折叠列表</b>，选一项就收起，适合鼠标</li>
             <li>顶栏有撤销 / 回退 / 保存，并标着快捷键 <b>Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</b></li>
+            <li>工程存在 <b>%APPDATA%\SOULFORGE</b>，换电脑拷这个文件夹就行</li>
           </ul>
-          <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器：顶栏撤销 / 回退 / 保存带快捷键，下拉为折叠面板"></a><figcaption>电脑版：顶栏 ↶ ↷ 💾 标着快捷键；下拉改成折叠面板，未启用项灰显</figcaption></figure>
+          <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器窗口：顶栏撤销 / 回退 / 保存带快捷键，左栏房间与图层，右侧属性"></a><figcaption>电脑版窗口：顶栏 ↶ ↷ 💾 标着快捷键；左栏房间 / 图层，中间画布，右侧属性</figcaption></figure>
         </div>
-        <div class="act"><a href="files/soulforge-pc-v0.1.0beta.zip" download="SoulForge-PC-v0.1.0beta.zip" class="btn y big" data-dl="pc">↓ 下载电脑版 · 5.3 MB</a></div>
-        <div class="sha">SHA-256 95d6061b729571f4d3f95058560edd16f0013b1270ddbf53861e9d15f0ea6ea8</div>
+        <div class="act"><a href="files/SoulForge-Windows-v0.1.0beta.exe" download="SoulForge-Windows-v0.1.0beta.exe" class="btn y big" data-dl="pc">↓ 下载电脑版 exe · 17.3 MB</a></div>
+        <div class="sha">SHA-256 c2f571a2bfc3242bb6f676a192957a9e29160a4c2494fa8e3476179a329aae57</div>
       </div>
 
     </div>
@@ -352,6 +353,7 @@ footer a:hover{color:#fff}
       <div class="row">
         <div class="v">v0.1.0beta<small>本版 · 手机版与电脑版同版</small></div>
         <ul>
+          <li><b>电脑版改成真正的本地程序</b>：单个 <b>.exe</b>，双击即开，不再用 bat 借浏览器；界面内嵌在程序里，工程数据存本机</li>
           <li><b>电脑版移植</b>：宽屏两栏布局，十页签平铺，所有下拉框改成折叠 / 展开的选项面板（当前项打勾，Esc 或点空白收起）</li>
           <li><b>全局撤销 / 回退 / 保存</b>：手机在左侧竖条，电脑在顶栏并标出 Ctrl+Z / Ctrl+Shift+Z / Ctrl+S</li>
           <li><b>商店房间</b>：新建房间时多一类「商店」，暂时灰着不启用；顶部也多一个灰色「商店」页签占位</li>
@@ -3280,11 +3282,16 @@ FPS 60
 <h2 id="windowsv010beta">二十七、电脑版（Windows，v0.1.0beta 起）</h2>
 <p>手机版和电脑版是<strong>同一套编辑器</strong>，只是电脑上按鼠标习惯重新排版了。APK 里也是同一份代码，插到电脑上打开就自动切到电脑版，不用装两个东西。</p>
 <h3 id="271">27.1 怎么打开</h3>
-<p>下载 <code>SoulForge-PC-v0.1.0beta.zip</code>，<strong>整个文件夹解压</strong>，然后双击 <code>启动 SOULFORGE 电脑版.bat</code>。</p>
-<p>电脑版只做 Windows：用的是系统里的 Chrome / Edge，不另装运行库，也不用联网。</p>
-<p>启动脚本会用 <strong>Chrome / Edge 的应用窗口</strong>打开：没有地址栏、没有标签页，窗口关掉就是关掉，看起来就是一个独立软件。找不到 Chrome / Edge 时退回默认浏览器打开（带地址栏，功能一样）。</p>
+<p>下载 <code>SoulForge-Windows-v0.1.0beta.exe</code>，<strong>双击</strong>就打开了 —— 就一个文件，拷到哪个文件夹都能跑。</p>
+<p>电脑版只做 Windows（10 / 11，64 位）：界面由程序内的本地服务 + 系统的 <strong>WebView2</strong> 渲染，
+<strong>不借浏览器窗口、不要 bat、不用联网</strong>，也不需要另装 Chrome / Edge。</p>
+<p>Win10 / 11 一般自带 WebView2 运行时；万一弹窗提示找不到运行时，装一次
+<code>https://go.microsoft.com/fwlink/p/?LinkId=2124703</code> 再打开。程序没买数字签名证书，
+第一次运行 Windows 可能提示「已保护你的电脑」→「更多信息 → 仍要运行」。</p>
 <blockquote>
-<p>必须用 Chrome / Edge / Chromium 内核。Firefox 在本地文件模式下不给用本地数据库，工程列表会读不出来。</p>
+<p>工程数据存在 <code>%APPDATA%\SOULFORGE</code>，整个文件夹拷走就换了台电脑接着做。</p>
+<p>早期版本是「解压 + 双击 bat 借 Chrome / Edge 打开」，v0.1.0beta 这版已经换成真正的本地程序
+（单文件 exe，界面内嵌在程序里）；老的 bat 包不再提供。</p>
 </blockquote>
 <h3 id="272">27.2 布局变化</h3>
 <ul>
@@ -3309,7 +3316,7 @@ FPS 60
 </ul>
 <p>选择结果和原来完全一样：工程数据、导出结果、手机版打开都不受影响。</p>
 <h3 id="274">27.4 工程存在哪</h3>
-<p>存在浏览器本地（IndexedDB），Windows 在 <code>%LocalAppData%\SoulForgePC</code>。</p>
+<p>存在本机（IndexedDB），Windows 在 <code>%APPDATA%\SOULFORGE</code>（里面是程序自己的 WebView2 数据目录，不要一边开着程序一边删）。</p>
 <p>换电脑搬工程：工程库 → 卡片「⋯」→ <strong>导出工程包</strong>，另一台 <strong>导入工程包</strong>。</p>
 <h3 id="275">27.5 手机版会不会变</h3>
 <p>不会。触屏 / 安卓 App / 窄窗口下电脑版这一层完全不生效，还是原来的一栏一栏和原生下拉。</p>

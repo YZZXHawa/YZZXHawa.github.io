@@ -1,50 +1,69 @@
 #!/usr/bin/env python3
-# 把「单文件 15MB 官网」编译成「轻首页 + files/ 独立下载 + 教程默认折叠」
+# 把「单文件大官网」编译成「轻首页 + files/ 独立下载 + 教程默认折叠」
 # 用法: python3 build_site.py <源html> [输出=index.html]
 import re, base64, os, sys, hashlib
 
 src_path = sys.argv[1]
 out_path = sys.argv[2] if len(sys.argv) > 2 else "index.html"
-s = open(src_path, encoding="utf-8").read()
+raw = open(src_path, encoding="utf-8").read()
+s = raw
 
-# ---------- 1. 取出内嵌文件 ----------
-filemap = {  # script id -> (落盘路径, 下载显示名)
-    "f-apk":    ("files/SoulForge-v0.1.0beta.apk",        "SoulForge-v0.1.0beta.apk"),
-    "f-pc":     ("files/soulforge-pc-v0.1.0beta.zip",     "SoulForge-PC-v0.1.0beta.zip"),
-    "f-battle": ("files/battle-template.zip",             "战斗模板.zip"),
-    "f-puzzle": ("files/puzzle-template.zip",             "谜题模板.zip"),
+# ---------- 0. 读 FILES 表，决定落盘文件名 ----------
+block = re.search(r"var FILES\s*=\s*\{(.*?)\};", s, re.S)
+if not block:
+    sys.exit("找不到 FILES 表")
+entries = re.findall(r"(\w+):\s*\{id:'(f-[\w-]+)',\s*name:'([^']+)',\s*type:'([^']+)'", block.group(1))
+if not entries:
+    sys.exit("FILES 表解析失败")
+
+ascii_name = {          # 中文名改成 ASCII 落盘路径，下载文件名仍用原名
+    "战斗模板.zip": "battle-template.zip",
+    "谜题模板.zip": "puzzle-template.zip",
 }
+
 os.makedirs("files", exist_ok=True)
-info = {}
-for sid, (path, disp) in filemap.items():
+info = {}               # key -> dict(path, disp, size, sha)
+for key, sid, name, mime in entries:
+    path = "files/" + ascii_name.get(name, name)
     m = re.search(r'<script type="text/plain" id=[\'"]%s[\'"]>(.*?)</script>\s*' % sid, s, re.S)
     if not m:
         sys.exit("缺少内嵌块: " + sid)
     data = base64.b64decode(re.sub(r"\s+", "", m.group(1)))
-    if not data.startswith(b"PK"):
-        sys.exit("不是有效 zip: " + sid)
+    if not (data.startswith(b"PK") or data.startswith(b"MZ")):
+        sys.exit("文件头既不是 zip 也不是 exe: " + sid)
     with open(path, "wb") as f:
         f.write(data)
-    info[sid] = (path, disp, len(data), hashlib.sha256(data).hexdigest()[:12])
+    info[key] = dict(path=path, disp=name, size=len(data),
+                     sha=hashlib.sha256(data).hexdigest())
     s = s[:m.start()] + s[m.end():]
 
-# ---------- 2. 下载按钮 -> 直链 <a download> ----------
-key2sid = {"apk": "f-apk", "pc": "f-pc", "battle": "f-battle", "puzzle": "f-puzzle"}
+# 清掉不再被引用的旧文件（例如电脑版从 zip 换成 exe）
+keep = {v["path"].split("/", 1)[1] for v in info.values()}
+for fn in sorted(os.listdir("files")):
+    if fn not in keep:
+        os.remove("files/" + fn)
+        print("删除旧文件:", fn)
+
+# ---------- 1. 下载按钮 -> 直链 <a download> ----------
 def to_link(line):
     m = re.search(r'data-dl="([a-z]+)"', line)
     if not m or "<button" not in line:
         return line
-    path, disp = filemap[key2sid[m.group(1)]][:2]
-    line = re.sub(r"<button\b", '<a href="%s" download="%s"' % (path, disp), line, count=1)
+    it = info.get(m.group(1))
+    if not it:
+        return line
+    line = re.sub(r"<button\b",
+                  '<a href="%s" download="%s"' % (it["path"], it["disp"]),
+                  line, count=1)
     return line.replace("</button>", "</a>")
 s = "\n".join(to_link(l) for l in s.split("\n"))
 
-# ---------- 3. 去掉 base64 下载脚本，保留其它脚本 ----------
+# ---------- 2. 去掉 base64 下载脚本，保留其它脚本 ----------
 i, j = s.find("var FILES = {"), s.find("/* ===== QQ")
 if i != -1 and j > i:
     s = s[:i] + "// 下载按钮直接指向 files/ 下的文件，无需 JS\n" + s[j:]
 
-# ---------- 4. 教程默认折叠 ----------
+# ---------- 3. 教程默认折叠 ----------
 if "tutwrap" not in s:
     css = """/* ---------- 教程：默认折叠 ---------- */
 .tutwrap{margin:0 0 30px;background:#050506;box-shadow:0 0 0 2px #2a2a33}
@@ -95,20 +114,28 @@ syncTut();
 
 s = s.replace('<span class="dar">\u76f4\u63a5\u770b</span>', '<span class="dar">\u70b9\u5f00\u770b</span>', 1)
 
-# ---------- 5. 体积文案按实际大小改写 ----------
-def mb(n):  return "%.1f MB" % (n / 1048576)
-def kb(n):  return "%.1f KB" % (n / 1024)
-apk_n = info["f-apk"][2]; pc_n = info["f-pc"][2]
-bt_n  = info["f-battle"][2]; pz_n = info["f-puzzle"][2]
-s = re.sub(r"(\.apk · )[\d.]+ ?MB", r"\g<1>" + mb(apk_n), s)
-s = re.sub(r"(\.zip · )[\d.]+ ?MB", r"\g<1>" + mb(pc_n), s)
-s = re.sub(r"(APK · )[\d.]+ ?MB", r"\g<1>" + mb(apk_n), s)
-s = re.sub(r"(电脑版 · )[\d.]+ ?MB", r"\g<1>" + mb(pc_n), s)
-s = re.sub(r"(战斗模板\.zip · )[\d.]+ ?KB", r"\g<1>" + kb(bt_n), s)
-s = re.sub(r"(谜题模板\.zip · )[\d.]+ ?KB", r"\g<1>" + kb(pz_n), s)
+# ---------- 4. 体积文案按实际大小改写 ----------
+def human(n):
+    return "%.1f MB" % (n / 1048576) if n >= 1048576 else "%.1f KB" % (n / 1024)
+
+apk, pc = info["apk"], info["pc"]
+bt, pz = info.get("battle"), info.get("puzzle")
+s = re.sub(r"(\.apk · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(apk["size"]), s)
+s = re.sub(r"(APK · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(apk["size"]), s)
+s = re.sub(r"(\.exe · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(pc["size"]), s)
+s = re.sub(r"(电脑版[^·<]{0,8}· )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(pc["size"]), s)
+if bt:
+    s = re.sub(r"(战斗模板\.zip · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(bt["size"]), s)
+if pz:
+    s = re.sub(r"(谜题模板\.zip · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(pz["size"]), s)
+
+# ---------- 5. 校验页面标注的 SHA-256 与真实文件是否一致 ----------
+for key, it in info.items():
+    if it["sha"] not in s:
+        print("提示: 页面未标注或标注不符的 SHA-256 -> %s (%s)" % (it["disp"], it["sha"][:12]))
 
 open(out_path, "w", encoding="utf-8").write(s)
 
-for sid, (path, disp, n, h) in info.items():
-    print("%-9s %-42s %9d B  %s  %s" % (sid, path, n, mb(n) if n > 1048576 else kb(n), h))
-print("html: %d chars -> %d chars" % (len(open(src_path, encoding='utf-8').read()), len(s)))
+for key, it in info.items():
+    print("%-7s %-40s %10d B  %8s  %s" % (key, it["path"], it["size"], human(it["size"]), it["sha"][:12]))
+print("html: %d chars -> %d chars" % (len(raw), len(s)))
