@@ -19,6 +19,7 @@ if not entries:
 ascii_name = {          # 中文名改成 ASCII 落盘路径，下载文件名仍用原名
     "战斗模板.zip": "battle-template.zip",
     "谜题模板.zip": "puzzle-template.zip",
+    "房间模板.zip": "room-template.zip",
 }
 
 os.makedirs("files", exist_ok=True)
@@ -119,15 +120,11 @@ def human(n):
     return "%.1f MB" % (n / 1048576) if n >= 1048576 else "%.1f KB" % (n / 1024)
 
 apk, pc = info["apk"], info["pc"]
-bt, pz = info.get("battle"), info.get("puzzle")
-s = re.sub(r"(\.apk · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(apk["size"]), s)
 s = re.sub(r"(APK · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(apk["size"]), s)
-s = re.sub(r"(\.exe · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(pc["size"]), s)
 s = re.sub(r"(电脑版[^·<]{0,8}· )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(pc["size"]), s)
-if bt:
-    s = re.sub(r"(战斗模板\.zip · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(bt["size"]), s)
-if pz:
-    s = re.sub(r"(谜题模板\.zip · )[\d.]+ ?[MK]B", lambda m: m.group(1) + human(pz["size"]), s)
+for key, it in info.items():   # 文件名 + 体积（如「谜题模板.zip · 8.6 KB」）
+    s = re.sub(re.escape(it["disp"]) + r"( · )[\d.]+ ?[MK]B",
+               lambda m, it=it: it["disp"] + m.group(1) + human(it["size"]), s)
 
 # ---------- 5. 校验页面标注的 SHA-256 与真实文件是否一致 ----------
 for key, it in info.items():
