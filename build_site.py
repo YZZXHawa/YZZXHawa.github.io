@@ -125,6 +125,9 @@ s = re.sub(r"(电脑版[^·<]{0,8}· )[\d.]+ ?[MK]B", lambda m: m.group(1) + hum
 for key, it in info.items():   # 文件名 + 体积（如「谜题模板.zip · 8.6 KB」）
     s = re.sub(re.escape(it["disp"]) + r"( · )[\d.]+ ?[MK]B",
                lambda m, it=it: it["disp"] + m.group(1) + human(it["size"]), s)
+    base = re.sub(r"\.(zip|exe|apk)$", "", it["disp"])   # 按钮上省略后缀的写法
+    s = re.sub(re.escape(base) + r"( · )[\d.]+ ?[MK]B",
+               lambda m, it=it, base=base: base + m.group(1) + human(it["size"]), s)
 
 # ---------- 5. 校验页面标注的 SHA-256 与真实文件是否一致 ----------
 for key, it in info.items():
