@@ -280,7 +280,7 @@ footer a:hover{color:#fff}
         <div class="head"><span class="vtag">手机版</span><span class="osname">Android 7.0 及以上 · 横屏</span></div>
         <div class="body">
           <h3>📱 SoulForge 手机版</h3>
-          <div class="file">SoulForge-v0.1.0beta.apk · 5.4 MB</div>
+          <div class="file">SoulForge-v0.1.0beta.apk · 5.5 MB</div>
           <ul>
             <li>装好就能用，工程存在手机本地，卸载前导出备份</li>
             <li>更新的版本可以直接<b>覆盖安装</b>，工程不会丢</li>
@@ -289,8 +289,8 @@ footer a:hover{color:#fff}
           </ul>
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" alt="手机版编辑器：左侧撤销 / 回退 / 保存竖条，顶部灰色商店页签"></a><figcaption>手机版横屏：左侧 ↶ ↷ 💾 竖条，顶栏「商店」暂时灰着（编辑界面还没做）</figcaption></figure>
         </div>
-        <div class="act"><a href="files/SoulForge-v0.1.0beta.apk" download="SoulForge-v0.1.0beta.apk" class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.4 MB</a></div>
-        <div class="sha">SHA-256 e900d2a0c140b0062d2955d931e2ccdbe2255233fd8d559956b94cce26512fc3</div>
+        <div class="act"><a href="files/SoulForge-v0.1.0beta.apk" download="SoulForge-v0.1.0beta.apk" class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.5 MB</a></div>
+        <div class="sha">SHA-256 cc8908c9fb9c7805bcde4fa8cbf0cc1d7620c9d6d937056556525b202de30cf4</div>
       </div>
 
       <!-- 电脑版 -->
@@ -309,7 +309,7 @@ footer a:hover{color:#fff}
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器窗口：顶栏撤销 / 回退 / 保存带快捷键，左栏房间与图层，右侧属性"></a><figcaption>电脑版窗口：顶栏 ↶ ↷ 💾 标着快捷键；左栏房间 / 图层，中间画布，右侧属性</figcaption></figure>
         </div>
         <div class="act"><a href="files/SoulForge-Windows-v0.1.0beta.exe" download="SoulForge-Windows-v0.1.0beta.exe" class="btn y big" data-dl="pc">↓ 下载电脑版 exe · 17.5 MB</a></div>
-        <div class="sha">SHA-256 145b72af3ad74265e1324e0aad68d7fe66069cf658bfb557fd7f6fe4dbb4dc7d</div>
+        <div class="sha">SHA-256 3939cce19235aa721e956fa0f297b03fb5da8180b22e1cb99879986238e44b11</div>
       </div>
 
     </div>
@@ -352,7 +352,22 @@ footer a:hover{color:#fff}
     <div class="shead"><span class="snum">03 //</span><h2>更新记录</h2><span class="sub">版本号固定为 v0.1.0beta，之后的小改动只看下面的条目</span></div>
     <div class="log">
       <div class="row">
-        <div class="v">v0.1.0beta<small>本版 · 图层视差与模板</small></div>
+        <div class="v">v0.1.0beta<small>本版 · 条件 / 时间轴 / 招式库</small></div>
+        <ul>
+          <li><b>条件系统</b>：传送门能挂「进门条件」，不成立就锁着并播一句「锁住时说一句」；战斗回合也能挂条件，不成立就整回跳过（开战第一回合同样算）。条件支持 <b>== != &gt; &lt; &gt;= &lt;= &amp;&amp; || ! 括号</b>，也认中文「且 / 或 / 非」，能读工程变量、<b>hasItem() / itemCount() / flag() / var() / lv / hp / kills</b>；条件弹窗里点变量一键插入，下面实时显示成立 / 不成立</li>
+          <li><b>回合内时间轴</b>：一回合里能排 <b>8 种事件</b>——敌人说一句（气泡）、换敌人贴图、放音效、震屏、换判定框形状（圆形 / 三角 / 圆角）、单独放一发弹幕、屏幕闪一下、再等一会；时间用滑条拖，0 秒 = 弹幕开始那一刻</li>
+          <li><b>招式片段库</b>：「战斗」页左栏新面板，弹幕里点「存为招式」存一整套，招式库点「插入」整组加进当前回合（回合编号自动改对，不串回合）</li>
+          <li><b>发布自检</b>：导出窗里一键检查缺贴图 / 没起始房间 / 敌人空着这类问题，提醒不影响导出</li>
+          <li><b>文字插值</b>：对话、气泡、提示词里写 {name} {lv} {hp} {maxhp} {变量名} {itemCount('钥匙')}，运行时自动换成当前数值</li>
+          <li><b>编辑器效率</b>：方向键微移 1 像素、Shift+方向键 10 像素、Ctrl+C / V / X、Delete；战斗调试快捷键 3 跳回合 / 0 无敌 / 9 清弹幕</li>
+          <li><b>工程版本号 schema</b>：旧工程打开自动补齐新字段，不会因为加功能把老工程读坏</li>
+          <li><b>左右栏排版重做</b>：每个页面左右两条面板删掉整段说明文字、行距收紧、栏加宽，同样的高度能多放好几组控件</li>
+          <li>导出种类第一项改名「网页试玩（HTML5 单文件）」，位置不变</li>
+          <li><b>战斗模板左栏改成列表</b>：一套模板一行（名字 + 几个敌人几回合 + 内置/自制），选中行高亮，行内直接「导」「✕」；左栏所有按钮字号统一成 10px</li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="v">v0.1.0beta<small>上一版 · 图层视差与模板</small></div>
         <ul>
           <li><b>近处图层改成「屏幕 1:1」</b>：以前近景是按整个房间放大 1.18 倍铺的，进游戏总比屏幕大一圈、对不上位置。现在近处层直接画在<b>摄像机视野框</b>里（比如 320×240 的框），画多大、游戏里就多大，钉在前景不跟着地图滚——想盖满一屏就照摄像机尺寸铺满那个框，出来的画面正好和屏幕一样高</li>
           <li><b>远处图层加了一根滑条</b>：右侧「远处图层 · 速度」可以拖 0.10×～0.95×，想多慢就多慢，画幅随速度实时变；原来的 0.82 / 0.64 / 0.46 保留成三个预设按钮，点一下拨过去。房间文件里存成 <b>par</b>，导出模板会一起带着</li>
@@ -3699,6 +3714,72 @@ FPS 60
 </tr>
 </tbody>
 </table>
+<h3 id="221-v020">2.21 条件：门、回合都能挂条件（v0.20）</h3>
+<p>条件就是一串“成不成立”的判断，留空 = 永远成立。</p>
+<ul>
+<li><strong>哪些地方能挂</strong>：传送门右侧面板「进门条件」；战斗回合属性「条件（不成立就跳过这一回合）」；</li>
+<li><strong>能写什么</strong>：<code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>、<code>&amp;&amp;</code>（也认「且」/and）、<code>||</code>（也认「或」/or）、<code>!</code>（也认「非」或 not）、括号；</li>
+<li><strong>能读什么</strong>：工程变量名（在「变量」页加的那个名字）、<code>hasItem('钥匙')</code>、<code>itemCount('怪物糖') &gt;= 2</code>、<code>flag('救过Froggit')</code>、<code>var('门')</code>、<code>lv</code> / <code>hp</code> / <code>maxhp</code> / <code>kills</code>；</li>
+<li><strong>点「条件…」</strong>：弹窗里能点变量名一键插入，下面实时显示“成立 / 不成立”，还会提示哪个变量没定义；</li>
+<li><strong>门被条件挡住时</strong>：玩家碰到会原地不动，并播一遍「锁住时说一句」的台词（只播一次，不会每帧刷屏）；</li>
+<li><strong>回合条件不成立</strong>：那一回合整个跳过，包括开战第一个回合（所以第一个回合挂了条件就会直接从下一个符合条件的回合开始）。</li>
+</ul>
+<h3 id="222-v020">2.22 回合内时间轴事件（v0.20）</h3>
+<p>回合属性里「时间轴（0 秒 = 弹幕开始那一刻）」可以给这一回合排一串到时发生的事：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>敌人说一句（气泡）</td>
+<td>那一刻弹出敌人气泡，自动播放，不挡灵魂移动</td>
+</tr>
+<tr>
+<td>换敌人贴图</td>
+<td>换成指定素材，持续几秒后换回原贴图</td>
+</tr>
+<tr>
+<td>放音效</td>
+<td>播一次内置音效</td>
+</tr>
+<tr>
+<td>震屏</td>
+<td>抖一下画面</td>
+</tr>
+<tr>
+<td>换判定框形状</td>
+<td>中途变圆形 / 三角形 / 圆角矩形</td>
+</tr>
+<tr>
+<td>单独放一发弹幕</td>
+<td>从工程弹幕里挑一条，只放这一发</td>
+</tr>
+<tr>
+<td>屏幕闪一下</td>
+<td>白闪，时长可调</td>
+</tr>
+<tr>
+<td>再等一会</td>
+<td>这一回合整体延长几秒</td>
+</tr>
+</tbody>
+</table>
+<p>每行一条：时间用滑条拖（也能直接填数字），右边 ✕ 删掉。</p>
+<h3 id="223-v020">2.23 招式片段库（v0.20）</h3>
+<p>「战斗」页左栏多了「招式库」：弹幕属性里点「存为招式」，就把当前这一组弹幕整套存进库；在招式库里点「插入」，整套弹幕一次性加到当前回合（自动改成这一回合的编号，不会串到别的回合）。</p>
+<h3 id="224-v020">2.24 发布自检、网页试玩与其它效率功能（v0.20）</h3>
+<ul>
+<li><strong>发布自检</strong>：导出窗里点「🔍 发布自检」，列一遍缺贴图 / 没起始房间 / 敌人空着这类问题，提醒不影响导出；</li>
+<li><strong>网页试玩</strong>：导出种类第一项就是「网页试玩（HTML5 单文件）」，一个 .html 双击能玩，发链接也能玩；</li>
+<li><strong>文字插值</strong>：对话、气泡、提示词里写 <code>{name}</code> <code>{lv}</code> <code>{hp}</code> <code>{maxhp}</code> <code>{变量名}</code> <code>{itemCount('钥匙')}</code>，运行时自动替换成当前数值；</li>
+<li><strong>编辑器键盘</strong>：方向键微移选中物件 1 像素，Shift+方向键 10 像素；Ctrl+C / Ctrl+V / Ctrl+X 复制粘贴剪切，Delete 删除；</li>
+<li><strong>战斗调试</strong>：设置里开 Debug，战斗中按 <code>3</code> 跳到本回合末尾、<code>0</code> 切换无敌、<code>9</code> 清空弹幕，左上角会多出阶段 / 回合秒数 / 弹幕数；</li>
+<li><strong>工程版本</strong>：工程里新增 <code>schema</code> 号，旧工程打开会自动补齐新字段，不会丢东西。</li>
+</ul>
 <h2 id="_25">二十六、推荐制作顺序</h2>
 <ol>
 <li>先做标题菜单和选名房间。</li>
