@@ -290,7 +290,7 @@ footer a:hover{color:#fff}
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y3gUbs6NloqEPKxol0yc14OAnrd" alt="手机版编辑器：左侧撤销 / 回退 / 保存竖条，顶部灰色商店页签"></a><figcaption>手机版横屏：左侧 ↶ ↷ 💾 竖条，顶栏「商店」暂时灰着（编辑界面还没做）</figcaption></figure>
         </div>
         <div class="act"><a href="files/SoulForge-v0.1.0beta.apk" download="SoulForge-v0.1.0beta.apk" class="btn y big" data-dl="apk">↓ 下载手机版 APK · 5.5 MB</a></div>
-        <div class="sha">SHA-256 c89c734ea3bb27373707a18e7c0d7b2dfbe71a84974d3091257f23a3fc21136a</div>
+        <div class="sha">SHA-256 eb61488777a6a951c78f6b433220933331b0523ce3d9d25b12b134c2345da928</div>
       </div>
 
       <!-- 电脑版 -->
@@ -309,7 +309,7 @@ footer a:hover{color:#fff}
           <figure class="thumb"><a href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" target="_blank" rel="noopener"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RuSLbjG5KoJ1JMxAq67cunlGnqf" alt="电脑版编辑器窗口：顶栏撤销 / 回退 / 保存带快捷键，左栏房间与图层，右侧属性"></a><figcaption>电脑版窗口：顶栏 ↶ ↷ 💾 标着快捷键；左栏房间 / 图层，中间画布，右侧属性</figcaption></figure>
         </div>
         <div class="act"><a href="files/SoulForge-Windows-v0.1.0beta.exe" download="SoulForge-Windows-v0.1.0beta.exe" class="btn y big" data-dl="pc">↓ 下载电脑版 exe · 17.6 MB</a></div>
-        <div class="sha">SHA-256 efb62feba2296ef7e86359746f44a5bb46adfb87ba8ada15e2e292834b1c3003</div>
+        <div class="sha">SHA-256 4cf7c44abb568dd753145e41b4c30dc4f384828c933b2d23f7b1f577933d3ba7</div>
       </div>
 
     </div>
@@ -356,7 +356,7 @@ footer a:hover{color:#fff}
         <ul>
           <li><b>软件换新图标</b>：黑底上加一颗黄色像素星火，装好就是桌面上看到的那张；电脑版 exe 的图标同步换成了同一颗</li>
           <li><b>玩家四向待机</b>：玩家页多了「⏸ 四向待机」——上 / 下 / 左 / 右各取精灵图里<b>自己那一行的第几列</b>，再配一个待机帧率；想让待机动起来，就在「切帧 → 动作」里给该方向排多帧（呼吸 / 眨眼），站着不动时按待机帧率循环。设了四向待机列就以精灵图为准，不再被「待机单帧贴图」顶掉；一个都不改就完全照旧</li>
-          <li><b>视差再放开</b>：近处图层不再是死板的「屏幕 1:1」——选中近处层，右栏「相对地图速度」<b>0.30×～2.50×</b> 随便拖（1.00× 还是原来贴屏的效果）；物件也能直接挂到<b>远 1 / 远 2 / 远 3</b>，整层跟着视差滚、永远在玩家后面</li>
+          <li><b>视差图层按「近大远小」真缩放</b>：远处 / 近处图层在游戏里都按速度倍数<b>缩放</b>（近处层放大、远处层缩小），滚动也按这个倍数；<b>画幅 = 摄像机走过的距离 + 一屏 ÷ 速度</b>，并且<b>和房间同心</b>（运行时以屏幕中心为原点缩放），画幅框只夹贴块、<b>物件可以随便摆到框外</b>；所以近处层的框比房间小（游戏里放大铺满）、远处层的框比房间大（游戏里缩小），1.00× 就是和地图完全同步的普通层。右栏「⛶ 适配画幅」一键把视图缩到这一层，远处层画幅比房间大时不用手动拖。物件可以直接挂到<b>远 1 / 远 2 / 远 3</b><b>（修掉：以前一重新加载工程，挂在远处层的物件就被打回物件层，现在会记住自己在哪层；只有那层被删了才退回物件层）</b></li>
           <li><b>物件默认整张图</b>：新建物件不再自动切帧，整张贴图原样当一张图用（宽高就是素材原始尺寸）；要走路 / 开合的动画自己去点「🧩 切帧 / 换精灵图」。已经被切成一小格的老物件，选中它点「🖼 整张图（不切帧）」当场复原</li>
           <li><b>左栏「已放置」清单</b>：房间里放好的<b>物件 / 碰撞箱 / 传送门 / 事件框架 / 文字 / 贴块</b>按类型列在左栏，行尾标尺寸；点一行就在画布上选中（贴图、参数都在右栏改），<b>双击把画面居中过去</b>，标题右边 ▾ 可折叠、折叠状态会记住</li>
           <li><b>选择框等比缩放</b>：选中东西后拖选择框上的蓝方块就能改大小，默认<b>长宽比固定</b>，精灵图和贴块不会被拉变形；工具条上的「🔗 等比缩放」点一下切成「自由缩放」，就能横竖分开改（碰撞箱要任意长方形时用）。物件右栏的「宽 / 高」现在就是画面上<b>真正占的像素</b>，填 42 就按比例放大到 42 宽</li>
